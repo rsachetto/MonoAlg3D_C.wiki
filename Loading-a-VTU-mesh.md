@@ -111,7 +111,7 @@ SET_CUSTOM_DATA_FOR_MESH(set_custom_data_for_custom_mesh) {
 
 	MESH_INFO_DATA(cell, custom_mesh_info, tissue_type) = custom_data[0];
 	MESH_INFO_DATA(cell, custom_mesh_info, fibrotic)    = (custom_data[1] == 2);
-    MESH_INFO_DATA(cell, custom_mesh_info, border_zone) = (custom_data[1] == 1);
+	MESH_INFO_DATA(cell, custom_mesh_info, border_zone) = (custom_data[1] == 1);
 
     cell->sigma.fibers.f[0] = custom_data[2];
     cell->sigma.fibers.f[1] = custom_data[3];
