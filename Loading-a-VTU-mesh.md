@@ -103,34 +103,15 @@ struct custom_mesh_info {
 };
 ```
 
-you could also create some helper macros to initialize and get the data from the mesh, as it is stored as a void pointer.
-```c
-#define CUSTOM_MESH_INFO(grid_cell) (struct custom_mesh_info *)grid_cell->mesh_extra_info
-#define FIBROTIC(grid_cell) (CUSTOM_MESH_INFO(grid_cell))->fibrotic
-#define BORDER_ZONE(grid_cell) (CUSTOM_MESH_INFO(grid_cell))->border_zone
-#define TISSUE_TYPE(grid_cell) (CUSTOM_MESH_INFO(grid_cell))->tissue_type
-
-#define INITIALIZE_CUSTOM_MESH_INFO(grid_cell)                                                                         \
-    do {                                                                                                               \
-        size_t __size__ = sizeof (struct custom_mesh_info);                                                            \
-        (grid_cell)->mesh_extra_info = malloc (__size__);                                                              \
-        (grid_cell)->mesh_extra_info_size = __size__;                                                                  \
-        FIBROTIC ((grid_cell)) = false;                                                                                \
-        BORDER_ZONE (grid_cell) = false;                                                                               \
-        TISSUE_TYPE ((grid_cell)) = 0;                                                                                 \
-} while (0)
-```
-
-## Step 5 - Writing the functions to set the custom data and load the domain:
+## Step 4 - Writing the functions to set the custom data and load the domain:
 ```c
 SET_CUSTOM_DATA_FOR_MESH(set_custom_data_for_custom_mesh) {
 
-    INITIALIZE_CUSTOM_MESH_INFO(cell);
+    ALLOCATE_MESH_INFO(cell, custom_mesh_info);
 
-    TISSUE_TYPE(cell) = custom_data[0];
-
-    FIBROTIC(cell) = (custom_data[1] == 2);
-    BORDER_ZONE(cell) = (custom_data[1] == 1);
+	MESH_INFO_DATA(cell, custom_mesh_info, tissue_type) = custom_data[0];
+	MESH_INFO_DATA(cell, custom_mesh_info, fibrotic)    = (custom_data[1] == 2);
+    MESH_INFO_DATA(cell, custom_mesh_info, border_zone) = (custom_data[1] == 1);
 
     cell->sigma.fibers.f[0] = custom_data[2];
     cell->sigma.fibers.f[1] = custom_data[3];
