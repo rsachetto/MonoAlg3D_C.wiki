@@ -90,7 +90,7 @@ center_x,center_y,center_z,scarTissue_value,cardiacRegion_value,FibreOrientation
 ./bin/HexaMeshFromVTK -i vtu_mesh --dx new_mesh_dx --dy new_mesh_dy --dz new_mesh_dz -r unit_conversion_rate -o output_filename -c config_file
 ```
 
-### Step 4 - Creating the function to load the mesh and the extra information:
+## Step 4 - Creating the function to load the mesh and the extra information:
 
 First you will have to create a proper data structure to hold the mesh information. For instance, the struct below could be used to hold the information about
 the mesh converted with the configuration presented before:
@@ -121,7 +121,7 @@ you could also create some helper macros to initialize and get the data from the
 } while (0)
 ```
 
-### Step 5 - Writing the functions to set the custom data and load the domain:
+## Step 5 - Writing the functions to set the custom data and load the domain:
 ```c
 SET_CUSTOM_DATA_FOR_MESH(set_custom_data_for_custom_mesh) {
 
