@@ -39,9 +39,8 @@ SET_SPATIAL_DOMAIN(new_custom_mesh) {
     log_info("Loading Custom Mesh\n");
 
     int num_volumes = 470197;
-    real_cpu cube_side = 64000.0;
 
-    int num_loaded = set_custom_mesh_from_file(the_grid, mesh_file, num_volumes, cube_side, start_discretization, 0, NULL);
+    int num_loaded = set_custom_mesh_from_file(the_grid, mesh_file, num_volumes, start_discretization, 0, NULL);
 
     log_info("Read %d volumes from file: %s\n", num_loaded, mesh_file);
 
@@ -153,8 +152,6 @@ SET_SPATIAL_DOMAIN(initialize_grid_with_custom_mesh_with_scar_and_fibers) {
 
     assert(the_grid);
 
-    float cube_side = 128000;
-
     log_info("Loading Atrial Heart Mesh with discretization: %lf\n", desired_h);
 
     uint32_t num_volumes = 514389;
@@ -163,7 +160,7 @@ SET_SPATIAL_DOMAIN(initialize_grid_with_custom_mesh_with_scar_and_fibers) {
     uint32_t num_extra_fields = 5;
     GET_PARAMETER_NUMERIC_VALUE_OR_USE_DEFAULT(uint32_t, num_extra_fields, config, "num_extra_fields");
 
-    int num_loaded = set_custom_mesh_from_file(the_grid, mesh_file, num_volumes, cube_side, start_h, num_extra_fields, set_custom_data_for_scv_mesh);
+    int num_loaded = set_custom_mesh_from_file(the_grid, mesh_file, num_volumes, start_h, num_extra_fields, set_custom_data_for_scv_mesh);
 
     log_info("Read %d volumes from file: %s\n", num_loaded, mesh_file);
 
