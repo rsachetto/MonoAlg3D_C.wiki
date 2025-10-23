@@ -103,7 +103,7 @@ struct custom_mesh_info {
 };
 ```
 
-## Step 4 - Writing the functions to set the custom data and load the domain:
+## Step 5 - Writing the functions to set the custom data and load the domain:
 ```c
 SET_CUSTOM_DATA_FOR_MESH(set_custom_data_for_custom_mesh) {
 
